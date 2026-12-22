@@ -1,8 +1,8 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 
 export default function useMyTransition(options, effectFn) {
   const refs = useRef([]);
-  const [observer, setObserver] = useState(null);
+  const observerRef = useRef(null);
 
   useEffect(() => {
     const observerCallbackFn = (entries) => {
@@ -14,12 +14,27 @@ export default function useMyTransition(options, effectFn) {
     };
 
     const observer = new IntersectionObserver(observerCallbackFn, options);
-    setObserver(observer);
-  }, []);
+    observerRef.current = observer;
+
+    refs.current.forEach((el) => {
+      if (el) {
+        observer.observe(el);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+      observerRef.current = null;
+    };
+  }, [effectFn, options]);
 
   const setRef = (el) => {
+    if (!el || refs.current.includes(el)) {
+      return;
+    }
+
     refs.current.push(el);
-    observer?.observe?.(el);
+    observerRef.current?.observe?.(el);
   };
 
   return {

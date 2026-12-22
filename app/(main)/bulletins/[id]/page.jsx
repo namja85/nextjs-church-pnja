@@ -4,7 +4,9 @@ import ExternalLinkIcon from '@/components/ExternalLinkIcon';
 import WorshipContentBox from '@/components/WorshipContentBox';
 import { getBulletins } from '@/libs/bulletins';
 
-export async function generateMetadata({ params: { id } }) {
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+
   return {
     title: `주보 - ${Math.floor(id / 100)}년 ${id % 100}주차 | 평내중앙교회`,
     description: `평내중앙교회의 ${Math.floor(id / 100) + 2000}년 ${
@@ -13,7 +15,8 @@ export async function generateMetadata({ params: { id } }) {
   };
 }
 
-export default function Bulletin({ params: { id } }) {
+export default async function Bulletin({ params }) {
+  const { id } = await params;
   const bulletin = getBulletins().find(
     ({ id: bulletinId }) => bulletinId === id,
   );

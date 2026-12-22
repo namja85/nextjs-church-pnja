@@ -1,38 +1,61 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+
+const THEME_CHANGE_EVENT = 'themechange';
+
+function getPreferredTheme() {
+  const storedTheme = localStorage.getItem('theme');
+
+  if (storedTheme === 'dark' || storedTheme === 'light') {
+    return storedTheme;
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
+
+function subscribe(onStoreChange) {
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  mediaQuery.addEventListener('change', onStoreChange);
+  window.addEventListener('storage', onStoreChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    mediaQuery.removeEventListener('change', onStoreChange);
+    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getSnapshot() {
+  return getPreferredTheme() === 'dark';
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export default function useDarkMode() {
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   useEffect(() => {
-    if (
-      localStorage.theme === 'dark' ||
-      (!localStorage.theme &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches)
-    ) {
-      document.documentElement.classList.add('dark');
-      setThemeMode('dark');
-      setDarkMode(true);
-    } else {
-      document.documentElement.classList.remove('dark');
-      setThemeMode('light');
-      setDarkMode(false);
-    }
-  }, []);
+    const theme = darkMode ? 'dark' : 'light';
+    document.documentElement.classList.toggle('dark', darkMode);
 
-  const getThemeMode = () => localStorage.getItem('theme');
-  const setThemeMode = (mode) => localStorage.setItem('theme', mode);
+    if (!localStorage.getItem('theme')) {
+      localStorage.setItem('theme', theme);
+    }
+  }, [darkMode]);
 
   const toggleDarkMode = () => {
-    const theme = getThemeMode();
-    if (theme === 'dark') {
-      setThemeMode('light');
-      setDarkMode(false);
-      document.documentElement.classList.remove('dark');
-    } else {
-      setThemeMode('dark');
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-    }
+    const nextTheme = darkMode ? 'light' : 'dark';
+    localStorage.setItem('theme', nextTheme);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   return [darkMode, toggleDarkMode];

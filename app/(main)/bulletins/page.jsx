@@ -1,7 +1,7 @@
 import BulletinCard from '@/components/BulletinCard';
 import { getBulletins } from '@/libs/bulletins';
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata() {
   return {
     title: '주보 | 평내중앙교회',
     description:

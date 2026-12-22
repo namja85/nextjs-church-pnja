@@ -1,4 +1,4 @@
-export default [
+const bulletins = [
   { id: '2221', content: require('./_2221') },
   { id: '2222', content: require('./_2222') },
   { id: '2223', content: require('./_2223') },
@@ -69,3 +69,5 @@ export default [
   { id: '2337', content: require('./_2337') },
   { id: '2339', content: require('./_2339') },
 ];
+
+export default bulletins;

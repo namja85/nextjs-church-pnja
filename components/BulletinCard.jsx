@@ -37,9 +37,9 @@ export default function BulletinCard({ id, content }) {
             <Image
               src={image.src}
               alt={image.alt}
-              layout="fill"
-              objectFit="cover"
-              priority
+              fill
+              style={{ objectFit: 'cover' }}
+              preload
             />
           </div>
           <div className="p-4 space-y-4 bg-white dark:bg-slate-800">

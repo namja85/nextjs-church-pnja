@@ -1,11 +1,13 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 
 export default function Calendar() {
-  const [today, setToday] = useState(new Date());
-  const [target, _] = useState(new Date(2024, 8, 29)); // 2024.09.29
-  const [diff, setDiff] = useState(null);
+  const today = new Date();
+  const target = new Date(2024, 8, 29); // 2024.09.29
+  const diff = Math.ceil(
+    (target.getTime() - today.getTime()) / (1000 * 3600 * 24),
+  );
 
   const ref1 = useRef(null);
   const ref2 = useRef(null);
@@ -42,12 +44,6 @@ export default function Calendar() {
     observer.observe(ref7.current);
     observer.observe(ref8.current);
   }, []);
-
-  useEffect(() => {
-    const diffMillisecond = target.getTime() - today.getTime();
-    const diffDay = diffMillisecond / (1000 * 3600 * 24);
-    setDiff(Math.ceil(diffDay));
-  }, [today, target]);
 
   return (
     <div className="calendar-wrapper bg-[#f6f5f5]">

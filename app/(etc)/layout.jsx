@@ -21,7 +21,7 @@ const crimson_pro = Crimson_Pro({
 
 const puradak = localFont({
   src: 'PuradakGentleGothicR.woff2',
-  weight: 'normal',
+  weight: '400',
   display: 'swap',
   variable: '--font-puradak',
 });
