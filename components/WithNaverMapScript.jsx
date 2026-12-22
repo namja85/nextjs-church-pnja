@@ -26,7 +26,7 @@ export default function WithNaverMapScript({ children }) {
     <>
       <Script
         strategy="lazyOnload"
-        src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=${process.env.NEXT_PUBLIC_MAP_KEY}`}
+        src={`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_MAP_KEY}`}
         onLoad={handleScriptOnLoad}
       ></Script>
 
